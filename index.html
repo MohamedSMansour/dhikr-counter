@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<!-- dhikr-counter v4.1 build 2026-12-18 · cards from his material -->
+<!-- dhikr-counter v4.2 build 2026-12-18 · taps always count, no sweeps, richer tap motion, real back -->
 <meta charset="utf-8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230d1a24'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2358d6c4'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -79,10 +79,12 @@ body{
 .topbar{display:flex;align-items:center;gap:8px;padding:2px 4px 6px;flex:0 0 auto}
 .brand{font-size:15px;letter-spacing:.5px;color:var(--muted);font-weight:600}
 .topbar .brand.on{color:var(--ink)}
-.backbtn{width:34px;height:34px;border-radius:50%;border:1px solid var(--stroke);
-  background:var(--glass);color:var(--ink);display:grid;place-items:center;padding:0;cursor:pointer;
-  font-size:15px;line-height:1;transition:transform .2s,background .2s}
-.backbtn:active{transform:scale(.92)}
+.backbtn{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 11px 0 10px;
+  border-radius:999px;border:1px solid hsl(var(--hue) 70% 62% / .42);background:rgba(255,255,255,.10);
+  color:var(--ink);font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;
+  touch-action:manipulation;transition:transform .2s,background .2s}
+.backbtn:active{transform:scale(.94);background:rgba(255,255,255,.18)}
+.backbtn svg{opacity:.9;flex:0 0 auto}
 .chip{margin-inline-start:auto;display:flex;align-items:center;gap:6px;
   background:var(--glass);border:1px solid var(--stroke);border-radius:999px;
   padding:5px 11px;font-size:12px;color:var(--muted);white-space:nowrap}
@@ -270,7 +272,9 @@ body{
 .btn .num{position:relative;z-index:2;font-size:clamp(28px,9vw,40px);font-weight:700;
   font-variant-numeric:tabular-nums;line-height:1;text-shadow:0 2px 12px rgba(0,0,0,.5);
   transition:color .4s}
-.btn .unit{position:relative;z-index:2;font-size:10.5px;color:var(--muted);margin-top:2px}
+.btn .unit{position:relative;z-index:2;font-size:11px;color:var(--muted);margin-top:3px;
+  transition:color .3s;text-align:center;line-height:1.25;max-width:104px}
+.btn .unit.calm{color:hsl(45 88% 74%);font-weight:600}
 .ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);z-index:1;pointer-events:none}
 .ring .track{fill:none;stroke:rgba(255,255,255,.10);stroke-width:5}
 .ring .prog{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;
@@ -315,10 +319,6 @@ body{
 .page[data-which="c2"] .motes i{animation-name:ember}
 @keyframes ember{0%{transform:translateY(-10px) scale(.7);opacity:0}
   15%{opacity:.95}80%{opacity:.5}100%{transform:translateY(96px) scale(.4);opacity:0}}
-.page[data-which="c2"] .card::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(112deg,transparent 40%,hsl(42 95% 72% / .13) 50%,transparent 60%);
-  animation:cardSweep 9s ease-in-out infinite}
-@keyframes cardSweep{0%{transform:translateX(-120%)}45%,100%{transform:translateX(120%)}}
 .beadrow{display:flex;gap:5px;justify-content:center;align-items:center;width:100%;
   padding:1px 0 0;direction:ltr;min-height:8px}
 .page[data-which="c1"] .beadrow{display:none}
@@ -373,10 +373,37 @@ body{
   background:hsl(45 100% 72%);box-shadow:0 0 10px hsl(45 100% 65% / .95);
   animation:gspark .8s cubic-bezier(.15,.7,.3,1) forwards}
 @keyframes gspark{to{transform:translate(var(--dx),var(--dy)) scale(.15);opacity:0}}
-.shine{position:absolute;inset:0;pointer-events:none;z-index:5;
-  background:linear-gradient(115deg,transparent 42%,hsl(45 95% 72% / .22) 50%,transparent 58%);
-  animation:cardshine .9s ease-out forwards}
-@keyframes cardshine{from{transform:translateX(-110%)}to{transform:translateX(110%)}}
+/* richer tap motion inside the dial (no sweeps anywhere) */
+.ring2{position:absolute;inset:2%;border-radius:50%;border:2px solid var(--accent);pointer-events:none;
+  animation:ring2 .62s cubic-bezier(.2,.75,.25,1) forwards}
+@keyframes ring2{0%{transform:scale(.55);opacity:.95}70%{opacity:.4}100%{transform:scale(1.4);opacity:0}}
+.ring3{position:absolute;inset:2%;border-radius:50%;pointer-events:none;
+  border:1px dashed hsl(var(--hue) 90% 72% / .8);
+  animation:ring3 .8s cubic-bezier(.2,.75,.25,1) forwards}
+@keyframes ring3{0%{transform:scale(.42) rotate(0);opacity:.85}100%{transform:scale(1.5) rotate(80deg);opacity:0}}
+.core{position:absolute;inset:24%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,hsl(var(--hue) 95% 82% / .6),transparent 72%);
+  animation:core .52s ease-out forwards}
+@keyframes core{0%{transform:scale(.68);opacity:.95}100%{transform:scale(1.55);opacity:0}}
+.petal{position:absolute;left:50%;top:50%;width:9px;height:24px;margin:-12px 0 0 -4.5px;border-radius:50%;
+  pointer-events:none;background:linear-gradient(180deg,hsl(var(--hue) 95% 76% / .92),transparent);
+  transform-origin:50% 130%;animation:petal .62s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes petal{0%{opacity:0;transform:rotate(var(--a)) translateY(0) scaleY(.35)}
+  35%{opacity:.95}100%{opacity:0;transform:rotate(var(--a)) translateY(-50px) scaleY(1.15)}}
+.arcSweep{position:absolute;inset:5%;border-radius:50%;pointer-events:none;border:2px solid transparent;
+  border-top-color:var(--accent);border-inline-end-color:hsl(var(--hue) 90% 72% / .55);
+  animation:arcSweep .58s cubic-bezier(.3,.7,.3,1) forwards}
+@keyframes arcSweep{0%{transform:rotate(-40deg) scale(.86);opacity:.95}
+  100%{transform:rotate(150deg) scale(1.24);opacity:0}}
+.dotring{position:absolute;inset:0;pointer-events:none;animation:dotring .68s linear forwards}
+@keyframes dotring{0%{transform:rotate(0) scale(.72);opacity:1}100%{transform:rotate(150deg) scale(1.32);opacity:0}}
+.dotring i{position:absolute;left:50%;top:-2px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 12px hsl(var(--hue) 95% 70% / 1)}
+.btn.kick .face{animation:faceKick .34s cubic-bezier(.2,.8,.3,1)}
+@keyframes faceKick{0%{transform:scale(1)}35%{transform:scale(.93)}100%{transform:scale(1)}}
+.btn.kick .glow{animation:glowKick .4s ease-out}
+@keyframes glowKick{0%{opacity:.55;transform:scale(.9)}40%{opacity:1;transform:scale(1.18)}
+  100%{opacity:.8;transform:scale(1)}}
 /* ---------- virtues: one piece per card ---------- */
 .virtwrap{flex:0 0 auto;display:flex;flex-direction:column;margin-top:9px}
 .vhead2{display:flex;align-items:center;gap:8px;font-size:11.5px;color:hsl(45 70% 76%);
@@ -410,13 +437,9 @@ body{
   transition:opacity .4s ease,transform .55s cubic-bezier(.2,.9,.3,1.25)}
 #virtue.show{opacity:1;transform:translate(-50%,0) scale(1)}
 .vcard{position:relative;overflow:hidden;border-radius:20px;padding:11px 14px 11px;
-  background:linear-gradient(180deg,rgba(30,26,14,.97),rgba(14,12,7,.98));
+  background:linear-gradient(180deg,#211c10,#0d0b06);
   border:1px solid hsl(45 88% 62% / .48);
   box-shadow:0 18px 46px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.14)}
-.vcard::before{content:"";position:absolute;inset:-40% -10%;
-  background:linear-gradient(115deg,transparent 38%,hsl(45 95% 70% / .16) 50%,transparent 62%);
-  animation:vshine 3.2s ease-in-out infinite}
-@keyframes vshine{0%{transform:translateX(-60%)}60%,100%{transform:translateX(60%)}}
 .vhead{position:relative;display:flex;align-items:center;gap:7px;margin-bottom:4px;
   font-size:11px;color:hsl(45 92% 74%);font-weight:600}
 .vhead svg{flex:0 0 auto}
@@ -530,7 +553,7 @@ body{
       </button>
     </div>
 
-    <div class="mhint"><span>✦</span><span>دوس براحتك: لو دُست كتير بسرعة، الكلام والفضل بييجوا واحد ورا التاني بهدوء، مش كلهم مرة واحدة.</span></div>
+    <div class="mhint"><span>✦</span><span>دوس بهدوء على قد نَفَسك: الدوسة السريعة زيادة عن اللزوم مش بتتعدّ، والكلام والفضل بييجوا واحد ورا التاني بهدوء.</span></div>
 
     <div class="menufoot">
       <span id="totalLbl">إجمالي 0</span>
@@ -541,7 +564,7 @@ body{
   <!-- ================= DHIKR PAGE (one shell, two personalities) ================= -->
   <section class="view page" id="viewDhikr" data-which="c1" aria-label="صفحة الذكر">
     <div class="topbar">
-      <button class="backbtn" id="backBtn" aria-label="رجوع للمنيو">→</button>
+      <button class="backbtn" id="backBtn" aria-label="رجوع للمنيو"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><span>المنيو</span></button>
       <span class="brand on" id="pageName">لا إله إلا الله</span>
       <span id="offChip2">أوفلاين</span>
       <button id="hapticBtn2" class="iconbtn" aria-label="اهتزاز" style="margin-inline-start:auto"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="8" y="5" width="8" height="14" rx="2.5"/><path d="M4.5 9v6M2 11v2M19.5 9v6M22 11v2"/></svg></button>
@@ -587,7 +610,8 @@ body{
           <circle class="prog" id="prog" cx="60" cy="60" r="56"/></svg>
         <div class="face"></div>
         <div class="fx" id="fx"></div>
-        <div class="num" id="num">100</div>
+        <div class="num" id="num">0</div>
+        <div class="unit" id="numSub">باقي 100</div>
       </button>
       <div class="beadrow" id="beads"></div>
       <div class="cfoot">
@@ -630,7 +654,7 @@ body{
 <div id="set">
   <div class="setbox">
     <h3>عدد اليوم</h3>
-    <p>العدّاد بيقف عند الرقم ده، ولو غيّرته العدد الحالي بيفضل زي ما هو.</p>
+    <p>ده هدف اليوم. العدّاد بيكمّل بعد ما توصل له، والدوسة الهادية بتتعدّ دايمًا.</p>
     <div class="seg" id="seg">
       <button data-t="100">100<small>التهليل</small></button>
       <button data-t="70">70<small>أخف</small></button>
@@ -800,7 +824,7 @@ var UI={
   mnum1:$("mnum1"),mprog1:$("mprog1"),mwin1:$("mwin1"),
   mnum2:$("mnum2"),mprog2:$("mprog2"),mwin2:$("mwin2"),mbig1:$("mbig1"),mbig2:$("mbig2"),
   pageName:$("pageName"),pName:$("pName"),pTarget:$("pTarget"),cText:$("cText"),
-  num:$("num"),prog:$("prog"),fx:$("fx"),btn:$("btn"),card:$("card"),beads:$("beads"),
+  num:$("num"),numSub:$("numSub"),prog:$("prog"),fx:$("fx"),btn:$("btn"),card:$("card"),beads:$("beads"),
   lblTime:$("lblTime"),time:$("time"),pace:$("pace"),pst:$("pst"),psub:$("psub"),
   vList:$("vList"),vCount:$("vCount"),
   virtue:$("virtue"),vKind:$("vKind"),vTitle:$("vTitle"),vBody:$("vBody"),vNote:$("vNote"),vSrc:$("vSrc"),
@@ -915,7 +939,11 @@ function makeBeads(){
 }
 function renderCard(){
   var which=current, c=S[which], N=target(), v=remain(c), done=Math.min(c.done,N);
-  UI.num.textContent=v;
+  UI.num.textContent=c.done;
+  if(UI.numSub){
+    UI.numSub.textContent = (c.done<N) ? ("باقي "+v)
+      : (c.done===N ? "تمّ العدد" : "زيادة +"+(c.done-N));
+  }
   UI.pTarget.textContent="من "+N;
   UI.prog.style.strokeDasharray=C;
   UI.prog.style.strokeDashoffset=(C*v/N).toFixed(1);
@@ -1120,9 +1148,21 @@ function showVirtue(which){
   UI.vSrc.style.display=it.src?"flex":"none";
   UI.virtue.classList.add("show");
   virtueOpen=true;
+  fitVirtue();
   goldBurst();
   clearTimeout(virtueT);
   virtueT=setTimeout(hideVirtue,9000);
+}
+function fitVirtue(){
+  var vb=UI.vBody;
+  vb.style.maxHeight="";
+  var b=UI.btn.getBoundingClientRect(), card=UI.virtue.getBoundingClientRect();
+  if(!b.height||!card.height) return;
+  var overlap=(b.bottom+10)-card.top;
+  if(overlap>0){
+    var h=Math.max(54,Math.round(vb.getBoundingClientRect().height-overlap));
+    vb.style.maxHeight=h+"px";
+  }
 }
 function hideVirtue(){
   if(!virtueOpen) return;
@@ -1140,37 +1180,56 @@ function goldBurst(){
     e.style.setProperty("--dy",(Math.sin(a)*r).toFixed(1)+"px");
     e.style.animationDelay=(j*16)+"ms"; box.appendChild(e);
   }
-  var sh=document.createElement("div"); sh.className="shine"; UI.card.appendChild(sh);
-  setTimeout(function(){ if(sh.parentNode) sh.parentNode.removeChild(sh); },1000);
   setTimeout(function(){ box.innerHTML=""; },1400);
   if(S.haptic&&navigator.vibrate){ try{ navigator.vibrate([14,40,18,40,26]); }catch(e){} }
 }
 
 /* ================= tap effects ================= */
-var lastFx=-1, fxSeq=0;
+var lastFx=-1, fxSeq=0, kickT=null;
 function doFx(){
-  var box=UI.fx, my=++fxSeq, i=Math.floor(Math.random()*7);
-  if(i===lastFx) i=(i+1)%7;
+  var box=UI.fx, my=++fxSeq, i=Math.floor(Math.random()*9), n, j, e, a, r;
+  if(i===lastFx) i=(i+1)%9;
   lastFx=i;
   box.innerHTML="";
-  var n,j,e;
-  if(i===0){ e=document.createElement("div"); e.className="ripple"; box.appendChild(e); }
-  else if(i===1){
-    for(j=0;j<8;j++){ e=document.createElement("div"); e.className="spark";
-      var a=(j/8)*Math.PI*2, r=34+Math.random()*16;
+  if(i===0){
+    e=document.createElement("div"); e.className="ripple"; box.appendChild(e);
+    e=document.createElement("div"); e.className="ring3"; box.appendChild(e);
+  } else if(i===1){
+    for(j=0;j<14;j++){ e=document.createElement("div"); e.className="spark";
+      a=(j/14)*Math.PI*2+Math.random()*.22; r=38+Math.random()*18;
       e.style.setProperty("--dx",(Math.cos(a)*r).toFixed(1)+"px");
       e.style.setProperty("--dy",(Math.sin(a)*r).toFixed(1)+"px");
-      e.style.animationDelay=(j*12)+"ms"; box.appendChild(e); }
+      e.style.animationDelay=(j*9)+"ms"; box.appendChild(e); }
+  } else if(i===2){
+    e=document.createElement("div"); e.className="core"; box.appendChild(e);
+    e=document.createElement("div"); e.className="ring2"; box.appendChild(e);
+  } else if(i===3){
+    e=document.createElement("div"); e.className="halo"; box.appendChild(e);
+    e=document.createElement("div"); e.className="ring2"; box.appendChild(e);
+  } else if(i===4){
+    e=document.createElement("div"); e.className="arcSweep"; box.appendChild(e);
+    e=document.createElement("div"); e.className="dotring"; n=document.createElement("i");
+    e.appendChild(n); box.appendChild(e);
+  } else if(i===5){
+    for(j=0;j<8;j++){ e=document.createElement("div"); e.className="star2";
+      e.style.setProperty("--a",(j*45)+"deg"); e.style.animationDelay=(j*13)+"ms"; box.appendChild(e); }
+  } else if(i===6){
+    for(j=0;j<3;j++){ e=document.createElement("div"); e.className="wave";
+      e.style.animationDelay=(j*130)+"ms"; box.appendChild(e); }
+  } else if(i===7){
+    for(j=0;j<6;j++){ e=document.createElement("div"); e.className="petal";
+      e.style.setProperty("--a",(j*60+15)+"deg"); e.style.animationDelay=(j*20)+"ms"; box.appendChild(e); }
+    e=document.createElement("div"); e.className="core"; box.appendChild(e);
+  } else {
+    e=document.createElement("div"); e.className="orbit"; n=document.createElement("i");
+    e.appendChild(n); box.appendChild(e);
+    for(j=0;j<10;j++){ e=document.createElement("div"); e.className="spark";
+      a=(j/10)*Math.PI*2; r=28+Math.random()*14;
+      e.style.setProperty("--dx",(Math.cos(a)*r).toFixed(1)+"px");
+      e.style.setProperty("--dy",(Math.sin(a)*r).toFixed(1)+"px");
+      e.style.animationDelay=(j*11)+"ms"; box.appendChild(e); }
   }
-  else if(i===2){ e=document.createElement("div"); e.className="flash"; box.appendChild(e); }
-  else if(i===3){ e=document.createElement("div"); e.className="halo"; box.appendChild(e); }
-  else if(i===4){ e=document.createElement("div"); e.className="orbit"; n=document.createElement("i"); e.appendChild(n); box.appendChild(e); }
-  else if(i===5){
-    for(j=0;j<6;j++){ e=document.createElement("div"); e.className="star2";
-      e.style.setProperty("--a",(j*60)+"deg"); e.style.animationDelay=(j*18)+"ms"; box.appendChild(e); }
-  }
-  else { for(j=0;j<2;j++){ e=document.createElement("div"); e.className="wave"; e.style.animationDelay=(j*140)+"ms"; box.appendChild(e); } }
-  setTimeout(function(){ if(my===fxSeq && !virtueOpen) box.innerHTML=""; },650);
+  setTimeout(function(){ if(my===fxSeq && !virtueOpen) box.innerHTML=""; },900);
 }
 /* ================= calm pacing: nothing fires in a burst =================
    A tap always moves the number at once (that is feedback).
@@ -1221,35 +1280,61 @@ function maybeVirtue(){
   showVirtue(current);
 }
 function bump(){
-  energy=Math.min(1.5,energy+0.5);
+  energy=Math.min(1.7,energy+0.62);
   if(!rafOn){ rafOn=true; requestAnimationFrame(step); }
 }
 function step(){
   energy*=0.90;
-  UI.num.style.transform="scale("+(1+energy*0.045).toFixed(3)+")";
+  UI.num.style.transform="scale("+(1+energy*0.062).toFixed(3)+")";
   if(energy>0.01) requestAnimationFrame(step);
   else { UI.num.style.transform=""; rafOn=false; }
 }
 
-/* ================= tap ================= */
+/* ================= tap =================
+   A tap counts only at a human rhythm. Anything faster than MIN_TAP_GAP is
+   ignored (one accidental double tap is forgiven) and a soft line asks for
+   calm instead of counting. Nothing is scolded, nothing turns red. */
+var MIN_TAP_GAP=350, lastTapAt=0, fastRun=0, calmAt=0, calmT=null, calmIdx=0, blockedCount=0;
+var CALM=["بهدوء، خد وقتك","واحدة واحدة، الذكر محتاج هدوء","على مهلك، إحنا مش مستعجلين"];
 function nowMs(){ return DEV.now||Date.now(); }
+function softPulse(){
+  if(!UI.num.animate) return;
+  UI.num.animate([{transform:"scale(1)"},{transform:"scale(1.055)"},{transform:"scale(1)"}],
+    {duration:460,easing:"ease-in-out"});
+}
+function gentle(){
+  blockedCount++;
+  softPulse();
+  var t=Date.now();
+  if(t-calmAt<4000) return;
+  calmAt=t;
+  clearTimeout(calmT);
+  UI.numSub.textContent=CALM[calmIdx++%CALM.length];
+  UI.numSub.classList.add("calm");
+  calmT=setTimeout(function(){ UI.numSub.classList.remove("calm"); renderCard(); },2700);
+}
+function kick(){
+  var b=UI.btn;
+  b.classList.remove("kick"); void b.offsetWidth; b.classList.add("kick");
+  clearTimeout(kickT); kickT=setTimeout(function(){ b.classList.remove("kick"); },420);
+}
 function tap(){
   var which=current, c=S[which], N=target();
-  if(c.done>=N){ pulse(); return; }
-  var vBefore=remain(c);
+  var nowT=Date.now(), gap=nowT-lastTapAt;
+  lastTapAt=nowT;                       /* the pause is measured from the last attempt */
+  if(gap<MIN_TAP_GAP && fastRun>=1){ gentle(); return; }
+  fastRun=(gap<MIN_TAP_GAP)?fastRun+1:0;
+  var wasUnder=c.done<N, vBefore=remain(c);
   c.done++; S.total++;
   var p=cairoParts(nowMs()), k=dayKey(p);
   S.days=S.days||{}; S.days[k]=(S.days[k]||0)+1;
   saveState();
-  renderCard(); bump(); pushFx(); vibrate(remain(c));
+  renderCard(); bump(); kick(); pushFx(); vibrate(c.done>N?5:remain(c));
+  if(wasUnder && c.done>=N) celebrate(0);
   var vAfter=remain(c), pb=Math.round(vBefore/N*100), pa=Math.round(vAfter/N*100);
-  [75,50,25,10,0].forEach(function(m){ if(pb>m&&pa<=m) celebrate(m); });
+  [75,50,25,10].forEach(function(m){ if(pb>m&&pa<=m) celebrate(m); });
   noteTap();
   paint();
-}
-function pulse(){
-  UI.num.animate&&UI.num.animate([{transform:"scale(1)"},{transform:"scale(.97)"},{transform:"scale(1)"}],{duration:220});
-  say(ICO.star,"العدد كامل","تقبل الله منك");
 }
 function vibrate(v){
   if(!S.haptic||!navigator.vibrate) return;
@@ -1293,7 +1378,7 @@ function setTarget(t){
 }
 
 /* ================= routing ================= */
-function openPage(which){
+function openPage(which,fromHist){
   current=(which==="c2")?"c2":"c1";
   var d=DHIKR[current];
   UI.viewDhikr.setAttribute("data-which",current);
@@ -1308,17 +1393,25 @@ function openPage(which){
   UI.viewMenu.classList.remove("on");
   UI.viewDhikr.classList.add("on");
   hideVirtue(); paint();
-  setHash(current);
+  setHash(current,!fromHist);
 }
-function openMenu(){
+function openMenu(fromHist){
   UI.viewDhikr.classList.remove("on");
   UI.viewMenu.classList.add("on");
-  hideVirtue(); paint();
-  setHash("menu");
+  hideVirtue();
+  if(!fromHist && !(HP&&HP.dev) && history.state && history.state.d){
+    try{ history.back(); return; }catch(e){}
+  }
+  setHash("menu",false);
+  paint();
 }
-function setHash(h){
+function setHash(h,push){
   if(HP&&HP.dev) return;
-  try{ if(location.hash!=="#"+h) history.replaceState(null,"","#"+h); }catch(e){}
+  try{
+    var t="#"+h;
+    if(push){ history.pushState({d:1,h:h},"",t); }
+    else if(location.hash!==t){ history.replaceState({d:0,h:h},"",t); }
+  }catch(e){}
 }
 
 /* ================= wire ================= */
@@ -1330,7 +1423,7 @@ function wire(){
       openPage(this.getAttribute("data-open"));
     });
   }
-  $("backBtn").addEventListener("click",openMenu);
+  $("backBtn").addEventListener("click",function(ev){ ev.preventDefault(); openMenu(); });
   $("rstBtn").addEventListener("click",function(ev){ ev.stopPropagation(); openSheet(); });
   $("sheetNo").addEventListener("click",closeSheet);
   $("sheetYes").addEventListener("click",doReset);
@@ -1343,10 +1436,25 @@ function wire(){
     if(b&&b.getAttribute("data-t")) setTarget(+b.getAttribute("data-t"));
   });
   var b=UI.btn;
-  b.addEventListener("pointerdown",function(){ b.classList.add("press"); });
+  /* count on pointerdown: every touch counts at once, never waits for a click
+     that a busy page could swallow, and nothing can queue up or be dropped */
+  var counted=false, countedT=null;
+  b.addEventListener("pointerdown",function(ev){
+    if(ev.button&&ev.button>0) return;
+    counted=true;
+    clearTimeout(countedT); countedT=setTimeout(function(){ counted=false; },700);
+    if(ev.preventDefault) ev.preventDefault();
+    b.classList.add("press");
+    hideVirtue(); tap();
+  });
   b.addEventListener("pointerup",function(){ b.classList.remove("press"); });
   b.addEventListener("pointercancel",function(){ b.classList.remove("press"); });
-  b.addEventListener("click",function(ev){ ev.preventDefault(); hideVirtue(); tap(); });
+  b.addEventListener("pointerleave",function(){ b.classList.remove("press"); });
+  b.addEventListener("click",function(ev){
+    ev.preventDefault();
+    if(counted){ counted=false; return; }   /* pointerdown already counted it */
+    hideVirtue(); tap();
+  });
   var hbs=[$("hapticBtn"),$("hapticBtn2")];
   function paintHaptic(){ hbs.forEach(function(h){ if(h) h.classList.toggle("off",!S.haptic); }); }
   paintHaptic();
@@ -1368,10 +1476,10 @@ function wire(){
     UI.offChip2.classList.toggle("on",off);
   }
   window.addEventListener("online",net); window.addEventListener("offline",net); net();
-  window.addEventListener("hashchange",function(){
+  window.addEventListener("popstate",function(){
     var h=location.hash.replace(/^#/,"");
-    if(h==="c1"||h==="c2"){ if(!UI.viewDhikr.classList.contains("on")||current!==h) openPage(h); }
-    else if(h==="menu"){ if(!UI.viewMenu.classList.contains("on")) openMenu(); }
+    if(h==="c1"||h==="c2") openPage(h,true);
+    else openMenu(true);
   });
 }
 /* ================= dev hooks (only with #dev) ================= */
@@ -1386,10 +1494,11 @@ function hashParams(){
 }
 var HP=hashParams();
 function devStats(){
-  return {ver:4.1,current:current,qfx:qfx,fxBusy:fxBusy,msgPending:!!qmsg,msgBusy:msgBusy,
+  return {ver:4.2,current:current,qfx:qfx,fxBusy:fxBusy,msgPending:!!qmsg,msgBusy:msgBusy,
     virtueOpen:virtueOpen,toasts:toastCount,toastLog:toastLog,tapsSinceVirtue:tapsSinceVirtue,
     c1:S.c1,c2:S.c2,total:S.total,target:target(),
-    num:UI.num.textContent,pst:UI.pst.textContent,psub:UI.psub.textContent,
+    num:UI.num.textContent,blocked:blockedCount,
+    pst:UI.pst.textContent,psub:UI.psub.textContent,
     view:(UI.viewDhikr.classList.contains("on")?"dhikr":"menu"),
     virtues:VIRTUES[current].items.length,
     vcards:UI.vList.children.length,
@@ -1434,12 +1543,14 @@ function applyHash(){
 
 /* ================= init ================= */
 function init(){
-  window.__dhikrVersion="4.1";
+  window.__dhikrVersion="4.2";
   makeBeads();
   wire();
   var h=location.hash.replace(/^#/,"");
-  if(h==="c2") openPage("c2");
-  else if(h==="c1") openPage("c1");
+  if(h==="c2"||h==="c1"){
+    if(!(HP&&HP.dev)){ try{ history.replaceState({d:0,h:"menu"},"","#menu"); }catch(e){} }
+    openPage(h);
+  }
   else { openPage("c1"); openMenu(); }
   renderCard(); paint(); applyHash();
   ensureTimes(cairoParts(nowMs())).then(paint).catch(function(){});
