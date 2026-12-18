@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<!-- dhikr-counter v3 build 2026-12-18 -->
 <meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230d1a24'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2358d6c4'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0a0f1a">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -179,9 +181,10 @@ body{
   box-shadow:0 0 10px hsl(var(--hue) 90% 60% / .7)}
 .tbar.near i{animation:barPulse 1.4s ease-in-out infinite}
 @keyframes barPulse{0%,100%{opacity:1}50%{opacity:.55}}
-.rst{position:absolute;top:6px;inset-inline-start:6px;width:24px;height:24px;border-radius:50%;
+.rst{position:static;flex:0 0 auto;width:21px;height:21px;border-radius:50%;
   border:1px solid var(--stroke);background:rgba(0,0,0,.22);color:var(--muted);
-  font-size:15px;line-height:1;display:grid;place-items:center;padding:0;cursor:pointer;z-index:4;color:rgba(255,255,255,.62)}
+  font-size:15px;line-height:1;display:grid;place-items:center;padding:0;cursor:pointer;
+  color:rgba(255,255,255,.55);order:-1}
 .rst:active{transform:scale(.9)}
 
 /* ---------- tap effects ---------- */
@@ -258,6 +261,100 @@ body{
   .next{display:none}
   .ctext{min-height:2.9em;padding-top:16px}
 }
+
+/* ============ v3: two clearly separate panels ============ */
+.dock{gap:12px;grid-template-columns:1fr 1fr}
+.card{overflow:hidden}
+.card.c1{--hue:186;border-radius:26px;border-color:hsl(186 75% 62% / .34);
+  background:linear-gradient(180deg,rgba(7,22,30,.80),rgba(4,12,18,.90));
+  box-shadow:0 12px 34px rgba(0,0,0,.42),inset 0 1px 0 hsl(186 80% 70% / .18)}
+.card.c2{--hue:40;border-radius:14px 26px 14px 26px;border-color:hsl(40 80% 65% / .32);
+  background:linear-gradient(180deg,rgba(28,20,10,.80),rgba(16,11,6,.90));
+  box-shadow:0 12px 34px rgba(0,0,0,.42),inset 0 1px 0 hsl(40 85% 72% / .18)}
+.card.done{border-color:hsl(var(--hue) 92% 68% / .62);
+  box-shadow:0 0 0 1px hsl(var(--hue) 92% 68% / .28),0 12px 38px hsl(var(--hue) 92% 52% / .26)}
+.phead{width:100%;display:flex;align-items:center;gap:6px;padding:0 4px;
+  font-size:10.5px;color:var(--muted);letter-spacing:.2px}
+.phead .pdot{width:7px;height:7px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 8px hsl(var(--hue) 90% 62% / .9);flex:0 0 auto}
+.card.c2 .phead .pdot{border-radius:2px;transform:rotate(45deg)}
+.phead .pname{color:rgba(242,246,255,.88);font-weight:600;font-size:11.5px}
+.phead .ptgt{margin-inline-start:auto;font-variant-numeric:tabular-nums;opacity:.75;font-size:10.5px}
+.phead .rst{opacity:.85}
+/* counter 2: squircle button, no ring, bead row instead */
+.btn.sq{width:clamp(92px,28vw,132px)}
+.btn.sq .face{inset:7%;border-radius:34%}
+.btn.sq .ring{display:none}
+.beadrow{display:flex;gap:4px;justify-content:center;align-items:center;width:100%;padding:1px 0 0;direction:ltr}
+.beadrow i{width:6px;height:6px;border-radius:2px;background:rgba(255,255,255,.18);transition:all .35s}
+.beadrow i.on{background:hsl(var(--hue) 90% 62%);box-shadow:0 0 8px hsl(var(--hue) 92% 62% / .95);transform:scale(1.25) rotate(45deg)}
+/* pace */
+.cfoot{gap:4px}
+.pace{width:100%;display:flex;flex-direction:column;gap:1px;padding:0 3px;text-align:right}
+.pace .st{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;line-height:1.25}
+.pace .st i{width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 auto;
+  box-shadow:0 0 7px currentColor;animation:paceDot 2.2s ease-in-out infinite}
+@keyframes paceDot{0%,100%{opacity:.55;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}
+.pace.ahead .st{color:hsl(150 68% 62%)}
+.pace.behind .st{color:hsl(26 92% 64%)}
+.pace.done .st{color:hsl(45 95% 68%)}
+.pace .sub{font-size:9.8px;line-height:1.35;color:var(--muted);font-variant-numeric:tabular-nums}
+/* virtue overlay */
+#virtue{position:fixed;left:50%;bottom:calc(var(--dock-h) + 12px);z-index:25;
+  width:min(94vw,430px);pointer-events:none;opacity:0;
+  transform:translate(-50%,22px) scale(.95);
+  transition:opacity .4s ease,transform .55s cubic-bezier(.2,.9,.3,1.25)}
+#virtue.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.vcard{position:relative;overflow:hidden;border-radius:20px;padding:11px 14px 10px;
+  background:linear-gradient(180deg,rgba(30,26,14,.97),rgba(14,12,7,.98));
+  border:1px solid hsl(45 88% 62% / .48);
+  box-shadow:0 18px 46px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.14)}
+.vcard::before{content:"";position:absolute;inset:-40% -10%;
+  background:linear-gradient(115deg,transparent 38%,hsl(45 95% 70% / .18) 50%,transparent 62%);
+  animation:vshine 2.6s ease-in-out infinite}
+@keyframes vshine{0%{transform:translateX(-60%)}60%,100%{transform:translateX(60%)}}
+.vhead{position:relative;display:flex;align-items:center;gap:7px;margin-bottom:5px;
+  font-size:11px;color:hsl(45 92% 74%);font-weight:600}
+.vhead svg{flex:0 0 auto}
+.vhead .vk{margin-inline-start:auto;font-weight:400;font-size:10px;opacity:.75}
+.vbody{position:relative;font-size:13px;line-height:1.6;color:#fdf9ee}
+.vsrc{position:relative;margin-top:6px;display:flex;align-items:center;gap:6px;
+  font-size:10px;color:hsl(45 55% 76% / .9)}
+.vsrc::before{content:"";width:13px;height:1px;background:currentColor;opacity:.55}
+/* gold burst on the counter */
+.btn.gold .face{box-shadow:0 0 0 2px hsl(45 95% 66% / .85),0 0 34px hsl(45 95% 62% / .6),inset 0 1px 0 rgba(255,255,255,.2)}
+.btn.gold .glow{background:radial-gradient(circle,hsl(45 95% 62% / .5),transparent 68%);opacity:1}
+.gspark{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;
+  background:hsl(45 100% 72%);box-shadow:0 0 10px hsl(45 100% 65% / .95);
+  animation:gspark .95s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes gspark{to{transform:translate(var(--dx),var(--dy)) scale(.15);opacity:0}}
+.shine{position:absolute;inset:0;pointer-events:none;z-index:5;
+  background:linear-gradient(115deg,transparent 42%,hsl(45 95% 72% / .22) 50%,transparent 58%);
+  animation:cardshine .9s ease-out forwards}
+@keyframes cardshine{from{transform:translateX(-110%)}to{transform:translateX(110%)}}
+/* settings */
+#set{position:fixed;inset:0;z-index:31;display:none;place-items:center;padding:22px;
+  background:rgba(4,7,12,.66);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#set.open{display:grid}
+.setbox{width:100%;max-width:340px;border-radius:22px;padding:18px 16px 14px;
+  background:#121a28;border:1px solid var(--stroke);box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.setbox h3{margin:0 0 4px;font-size:16px;font-weight:700}
+.setbox p{margin:0 0 12px;font-size:12px;line-height:1.5;color:var(--muted)}
+.seg{display:flex;gap:8px;margin-bottom:12px}
+.seg button{flex:1;padding:12px 8px;border-radius:14px;font-family:inherit;font-size:15px;
+  font-weight:700;border:1px solid var(--stroke);background:rgba(255,255,255,.06);
+  color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums;transition:all .25s}
+.seg button.on{background:hsl(var(--hue) 70% 40%);border-color:hsl(var(--hue) 85% 66%);
+  box-shadow:0 0 18px hsl(var(--hue) 90% 55% / .45)}
+.seg button small{display:block;font-size:10px;font-weight:400;opacity:.75;margin-top:2px}
+#offChip{display:none;align-items:center;gap:5px;font-size:10px;color:hsl(26 90% 66%);
+  border:1px solid hsl(26 90% 60% / .4);border-radius:999px;padding:3px 8px}
+#offChip.on{display:flex}
+@media (max-height:730px){
+  .vbody{font-size:12px}
+  .pace .sub{font-size:9.2px}
+  .card.c1{border-radius:22px}
+}
 </style>
 </head>
 <body>
@@ -267,6 +364,8 @@ body{
   <div class="topbar">
     <span class="brand">ذِكر</span>
     <button id="hapticBtn" class="iconbtn" aria-label="اهتزاز"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="8" y="5" width="8" height="14" rx="2.5"/><path d="M4.5 9v6M2 11v2M19.5 9v6M22 11v2"/></svg></button>
+    <button id="setBtn" class="iconbtn" aria-label="الإعدادات"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h9M18.5 7H21M4 17h3M12 17h9"/><circle cx="15.5" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></button>
+    <span id="offChip">أوفلاين</span>
     <div class="chip"><span id="chipWin">الفجر ← المغرب</span> · <b id="chipTime">—</b></div>
   </div>
 
@@ -302,10 +401,10 @@ body{
   </div>
 
   <div class="dock" id="dock">
-    <div class="card" id="card1">
-      <button class="rst" data-reset="1" aria-label="تصفير عدّاد الذكر"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4.5h-4.5"/></svg></button>
-      <div class="ctext" id="t1">لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير</div>
-      <button class="btn" id="btn1" aria-label="عدّاد الذكر">
+    <div class="card c1" id="card1">
+      <div class="phead"><span class="pdot"></span><span class="pname">لا إله إلا الله</span><span class="ptgt" id="ptgt1">من 100</span><button class="rst" data-reset="1" aria-label="تصفير عدّاد الذكر"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4.5h-4.5"/></svg></button></div>
+      <div class="ctext" id="t1">وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير</div>
+      <button class="btn" id="btn1" aria-label="عدّاد التهليل">
         <div class="glow"></div>
         <svg class="ring" viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="56"/>
           <circle class="prog" id="prog1" cx="60" cy="60" r="56"/></svg>
@@ -315,14 +414,14 @@ body{
       </button>
       <div class="cfoot">
         <div class="crow"><span id="lbl1">باقي على المغرب</span><b id="time1">--:--:--</b></div>
-        <div class="tbar" id="bar1"><i></i></div>
+        <div class="pace" id="pace1"><span class="st"><i></i><span id="pst1">—</span></span><span class="sub" id="psub1"></span></div>
       </div>
     </div>
 
-    <div class="card" id="card2">
-      <button class="rst" data-reset="2" aria-label="تصفير عدّاد الاستغفار"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4.5h-4.5"/></svg></button>
-      <div class="ctext" id="t2"><b>أستغفر الله</b></div>
-      <button class="btn" id="btn2" aria-label="عدّاد الاستغفار">
+    <div class="card c2" id="card2">
+      <div class="phead"><span class="pdot"></span><span class="pname">أستغفر الله</span><span class="ptgt" id="ptgt2">من 100</span><button class="rst" data-reset="2" aria-label="تصفير عدّاد الاستغفار"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4.5h-4.5"/></svg></button></div>
+      <div class="ctext" id="t2"><b>أستغفر الله</b> وأتوب إليه</div>
+      <button class="btn sq" id="btn2" aria-label="عدّاد الاستغفار">
         <div class="glow"></div>
         <svg class="ring" viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="56"/>
           <circle class="prog" id="prog2" cx="60" cy="60" r="56"/></svg>
@@ -330,11 +429,20 @@ body{
         <div class="fx" id="fx2"></div>
         <div class="num" id="num2">100</div>
       </button>
+      <div class="beadrow" id="beads2"></div>
       <div class="cfoot">
         <div class="crow"><span id="lbl2">باقي على الفجر</span><b id="time2">--:--:--</b></div>
-        <div class="tbar" id="bar2"><i></i></div>
+        <div class="pace" id="pace2"><span class="st"><i></i><span id="pst2">—</span></span><span class="sub" id="psub2"></span></div>
       </div>
     </div>
+  </div>
+</div>
+
+<div id="virtue">
+  <div class="vcard">
+    <div class="vhead"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2.2l2.5 6.3 6.7.4-5.2 4.3 1.7 6.5L12 16l-5.7 3.7 1.7-6.5L2.8 8.9l6.7-.4z"/></svg><span>من فضل الذكر</span><span class="vk" id="vKind"></span></div>
+    <div class="vbody" id="vBody"></div>
+    <div class="vsrc" id="vSrc"></div>
   </div>
 </div>
 
@@ -343,11 +451,23 @@ body{
 <div id="sheet">
   <div class="sheetbox">
     <h3 id="sheetTitle">تصفير العدّاد؟</h3>
-    <p id="sheetBody">هيرجع 100 من الأول. العدد اللي عدّيته هيتحسب في الإجمالي.</p>
+    <p id="sheetBody">هيرجع من الأول. العدد اللي عدّيته هيتحسب في الإجمالي.</p>
     <div class="sheetbtns">
       <button id="sheetNo">خلاص، لا</button>
       <button id="sheetYes" class="danger">صفّر</button>
     </div>
+  </div>
+</div>
+
+<div id="set">
+  <div class="setbox">
+    <h3>عدد اليوم</h3>
+    <p>العدد اللي بتحاول توصله في اليوم لكل ذكر. لو غيّرته، العدّاد بيحسب اللي عدّيته على العدد الجديد.</p>
+    <div class="seg" id="seg">
+      <button data-t="100">100<small>التهليل 100 في اليوم</small></button>
+      <button data-t="70">70<small>الاستغفار 70+ في اليوم</small></button>
+    </div>
+    <div class="sheetbtns"><button id="setClose">تمام</button></div>
   </div>
 </div>
 
@@ -356,7 +476,7 @@ body{
 "use strict";
 /* ================= constants ================= */
 var TZ="Africa/Cairo", LAT=30.0444, LON=31.2357, METHOD=5;
-var LS_TIMES="dhikr.times.v2", LS_STATE="dhikr.state.v2";
+var LS_TIMES="dhikr.times.v2", LS_STATE="dhikr.state.v3";
 var FALLBACK={2026:{f:"319,319,319,319,320,320,320,320,320,320,320,321,321,321,321,321,320,320,320,320,320,320,320,319,319,319,318,318,318,317,317,316,316,316,315,314,314,313,313,312,311,311,310,309,308,308,307,306,305,304,304,303,302,301,300,299,298,297,296,295,294,293,292,290,289,288,287,286,285,284,282,281,280,279,277,276,275,274,272,271,270,269,267,266,265,263,262,261,259,258,257,255,254,253,251,250,248,247,246,244,243,242,240,239,238,236,235,234,232,231,230,229,227,286,285,283,282,281,280,279,277,276,275,274,273,272,271,270,268,267,266,265,264,263,263,262,261,260,259,258,257,257,256,255,255,254,253,253,252,252,251,251,250,250,249,249,249,249,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,249,249,249,250,250,250,251,251,252,252,253,253,254,255,255,256,257,257,258,259,260,260,261,262,263,263,264,265,266,267,268,269,269,270,271,272,273,274,275,276,277,278,278,279,280,281,282,283,284,285,286,286,287,288,289,290,291,292,292,293,294,295,296,297,297,298,299,300,300,301,302,303,303,304,305,306,306,307,308,308,309,310,310,311,312,312,313,314,314,315,316,316,317,318,318,319,319,320,321,321,322,322,323,324,324,325,325,326,327,327,328,328,329,330,330,331,331,332,333,333,334,334,335,336,336,337,338,338,339,280,280,281,281,282,283,283,284,285,285,286,287,288,288,289,290,290,291,292,292,293,294,294,295,296,297,297,298,299,299,300,301,301,302,303,304,304,305,306,306,307,308,308,309,309,310,311,311,312,312,313,313,314,314,315,315,316,316,317,317,317,318,318",m:"1026,1027,1028,1028,1029,1030,1031,1032,1032,1033,1034,1035,1036,1036,1037,1038,1039,1040,1041,1042,1043,1043,1044,1045,1046,1047,1048,1049,1049,1050,1051,1052,1053,1054,1055,1055,1056,1057,1058,1059,1060,1060,1061,1062,1063,1064,1064,1065,1066,1067,1067,1068,1069,1070,1070,1071,1072,1073,1073,1074,1075,1075,1076,1077,1077,1078,1079,1079,1080,1081,1081,1082,1083,1083,1084,1085,1085,1086,1086,1087,1088,1088,1089,1089,1090,1091,1091,1092,1092,1093,1094,1094,1095,1096,1096,1097,1097,1098,1099,1099,1100,1100,1101,1102,1102,1103,1103,1104,1105,1105,1106,1107,1107,1168,1169,1169,1170,1170,1171,1172,1172,1173,1174,1174,1175,1176,1176,1177,1178,1178,1179,1180,1180,1181,1181,1182,1183,1183,1184,1185,1185,1186,1186,1187,1188,1188,1189,1189,1190,1191,1191,1192,1192,1193,1193,1194,1194,1195,1195,1195,1196,1196,1197,1197,1197,1198,1198,1198,1199,1199,1199,1199,1200,1200,1200,1200,1200,1200,1200,1200,1200,1200,1200,1200,1200,1200,1200,1200,1200,1200,1199,1199,1199,1199,1198,1198,1198,1197,1197,1196,1196,1195,1195,1194,1194,1193,1193,1192,1191,1191,1190,1189,1189,1188,1187,1186,1185,1185,1184,1183,1182,1181,1180,1179,1178,1177,1176,1175,1174,1173,1172,1171,1170,1169,1168,1167,1166,1165,1164,1162,1161,1160,1159,1158,1157,1155,1154,1153,1152,1151,1149,1148,1147,1146,1144,1143,1142,1141,1139,1138,1137,1136,1134,1133,1132,1131,1129,1128,1127,1126,1124,1123,1122,1121,1119,1118,1117,1116,1115,1114,1112,1111,1110,1109,1108,1107,1106,1104,1103,1102,1101,1100,1099,1098,1097,1096,1095,1094,1093,1092,1091,1091,1030,1029,1028,1027,1026,1026,1025,1024,1024,1023,1022,1022,1021,1020,1020,1019,1019,1018,1018,1018,1017,1017,1017,1016,1016,1016,1015,1015,1015,1015,1015,1015,1015,1015,1015,1015,1015,1015,1015,1015,1015,1016,1016,1016,1016,1017,1017,1017,1018,1018,1019,1019,1019,1020,1020,1021,1022,1022,1023,1023,1024,1025,1025"},2027:{f:"318,319,319,319,320,320,320,320,320,320,320,320,321,321,321,321,320,320,320,320,320,320,320,319,319,319,319,318,318,317,317,317,316,316,315,315,314,313,313,312,312,311,310,309,309,308,307,306,305,305,304,303,302,301,300,299,298,297,296,295,294,293,292,291,290,288,287,286,285,284,283,281,280,279,278,277,275,274,273,271,270,269,268,266,265,264,262,261,260,258,257,256,254,253,251,250,249,247,246,245,243,242,241,239,238,237,235,234,233,231,230,229,228,226,225,224,223,221,220,279,278,277,275,274,273,272,271,270,269,268,267,266,265,264,263,262,261,260,259,258,258,257,256,255,255,254,253,253,252,252,251,251,250,250,250,249,249,249,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,249,249,249,250,250,250,251,251,252,252,253,253,254,255,255,256,256,257,258,259,259,260,261,262,262,263,264,265,266,267,268,268,269,270,271,272,273,274,275,276,276,277,278,279,280,281,282,283,284,285,285,286,287,288,289,290,291,291,292,293,294,295,296,296,297,298,299,300,300,301,302,303,303,304,305,305,306,307,308,308,309,310,310,311,312,312,313,314,314,315,316,316,317,317,318,319,319,320,320,321,322,322,323,323,324,325,325,326,326,327,328,328,329,329,330,331,331,332,332,333,334,334,335,336,336,337,337,338,279,279,280,281,281,282,283,283,284,285,285,286,287,287,288,289,289,290,291,291,292,293,294,294,295,296,296,297,298,299,299,300,301,301,302,303,303,304,305,305,306,307,307,308,309,309,310,310,311,312,312,313,313,314,314,315,315,316,316,317,317,317,318,318",m:"1026,1027,1028,1028,1029,1030,1031,1031,1032,1033,1034,1035,1035,1036,1037,1038,1039,1040,1041,1041,1042,1043,1044,1045,1046,1047,1048,1048,1049,1050,1051,1052,1053,1054,1054,1055,1056,1057,1058,1059,1059,1060,1061,1062,1063,1063,1064,1065,1066,1067,1067,1068,1069,1069,1070,1071,1072,1072,1073,1074,1074,1075,1076,1077,1077,1078,1079,1079,1080,1081,1081,1082,1082,1083,1084,1084,1085,1086,1086,1087,1087,1088,1089,1089,1090,1091,1091,1092,1092,1093,1094,1094,1095,1095,1096,1097,1097,1098,1098,1099,1100,1100,1101,1101,1102,1103,1103,1104,1105,1105,1106,1106,1107,1108,1108,1109,1110,1110,1111,1172,1172,1173,1174,1174,1175,1175,1176,1177,1177,1178,1179,1179,1180,1181,1181,1182,1183,1183,1184,1184,1185,1186,1186,1187,1188,1188,1189,1189,1190,1190,1191,1191,1192,1193,1193,1194,1194,1194,1195,1195,1196,1196,1197,1197,1197,1198,1198,1198,1199,1199,1199,1199,1199,1200,1200,1200,1200,1200,1200,1200,1200,1200,1200,1200,1200,1200,1200,1200,1200,1200,1199,1199,1199,1199,1198,1198,1198,1197,1197,1196,1196,1195,1195,1194,1194,1193,1193,1192,1192,1191,1190,1189,1189,1188,1187,1186,1186,1185,1184,1183,1182,1181,1180,1180,1179,1178,1177,1176,1175,1174,1173,1172,1171,1169,1168,1167,1166,1165,1164,1163,1162,1160,1159,1158,1157,1156,1155,1153,1152,1151,1150,1148,1147,1146,1145,1143,1142,1141,1140,1138,1137,1136,1135,1133,1132,1131,1130,1128,1127,1126,1125,1123,1122,1121,1120,1119,1117,1116,1115,1114,1113,1111,1110,1109,1108,1107,1106,1105,1104,1103,1101,1100,1099,1098,1097,1096,1095,1094,1094,1093,1092,1031,1030,1029,1028,1027,1027,1026,1025,1024,1024,1023,1022,1022,1021,1021,1020,1020,1019,1019,1018,1018,1017,1017,1017,1016,1016,1016,1015,1015,1015,1015,1015,1015,1015,1015,1015,1015,1015,1015,1015,1015,1015,1015,1016,1016,1016,1017,1017,1017,1018,1018,1018,1019,1019,1020,1020,1021,1021,1022,1023,1023,1024,1025,1025"},};
 var FB={};
 for(var y in FALLBACK){ FB[y]={f:FALLBACK[y].f.split(",").map(Number), m:FALLBACK[y].m.split(",").map(Number)}; }
@@ -422,16 +542,28 @@ function ensureTimes(p){
   })).then(function(){ return true; });
 }
 
-/* ================= state ================= */
-var DEF={c1:{key:"",v:100,taps:0},c2:{key:"",v:100,taps:0},total:0,days:{},haptic:true};
+
+/* ================= state v3: store taps done, target configurable ================= */
+var LS_OLD="dhikr.state.v2", VER=3;
+function normCount(c,base){
+  var o={key:(c&&c.key)||"",done:0};
+  if(!c) return o;
+  if(typeof c.done==="number") o.done=Math.max(0,Math.min(3000,Math.round(c.done)));
+  else if(typeof c.v==="number") o.done=Math.max(0,Math.min(3000,Math.round(base-(+c.v||0))));
+  return o;
+}
+function normState(o){
+  var d={ver:VER,target:(o&&o.target===70)?70:100,c1:{key:"",done:0},c2:{key:"",done:0},
+    total:Math.max(0,Math.round((o&&+o.total)||0)),days:(o&&o.days)||{},haptic:!(o&&o.haptic===false)};
+  if(o){ d.c1=normCount(o.c1,100); d.c2=normCount(o.c2,100); }
+  return d;
+}
 var S=(function(){
-  try{ var o=JSON.parse(localStorage.getItem(LS_STATE));
-    if(o&&o.c1&&o.c2){ var d=JSON.parse(JSON.stringify(DEF)); for(var k in o) d[k]=o[k]; return d; }
-  }catch(e){}
-  return JSON.parse(JSON.stringify(DEF));
+  try{ var raw=localStorage.getItem(LS_STATE); if(raw){ var o=JSON.parse(raw); if(o&&o.ver===VER) return normState(o); } }catch(e){}
+  try{ var old=localStorage.getItem(LS_OLD); if(old){ var q=JSON.parse(old); if(q) return normState(q); } }catch(e){}
+  return normState(null);
 })();
 function saveState(){ try{ localStorage.setItem(LS_STATE,JSON.stringify(S)); }catch(e){} }
-
 /* ================= windows ================= */
 function windows(now){
   var p=cairoParts(now);
@@ -449,21 +581,25 @@ function windows(now){
 }
 function keyOf(w){ return "w"+w.start; }
 
+
 /* ================= dom ================= */
 function $(id){ return document.getElementById(id); }
-var UI={
-  sky:$("sky"),stars:$("stars"),chipWin:$("chipWin"),chipTime:$("chipTime"),
+var UI={sky:$("sky"),stars:$("stars"),chipWin:$("chipWin"),chipTime:$("chipTime"),
   winName:$("winName"),winPct:$("winPct"),arcFill:$("arcFill"),arcBase:$("arcBase"),
   cel:$("cel"),celGlow:$("celGlow"),bigLbl:$("bigLbl"),bigVal:$("bigVal"),urg:$("urgency"),
-  msg:$("msg"),totalLbl:$("totalLbl"),days:$("days"),toast:$("toast"),toastTxt:$("toastTxt"),toastIco:$("toastIco"),
-  next:$("next"),sheet:$("sheet"),sheetTitle:$("sheetTitle"),sheetBody:$("sheetBody")
-};
+  msg:$("msg"),totalLbl:$("totalLbl"),days:$("days"),toast:$("toast"),toastTxt:$("toastTxt"),
+  toastIco:$("toastIco"),next:$("next"),sheet:$("sheet"),sheetTitle:$("sheetTitle"),
+  sheetBody:$("sheetBody"),virtue:$("virtue"),vBody:$("vBody"),vSrc:$("vSrc"),vKind:$("vKind"),
+  set:$("set"),seg:$("seg"),offChip:$("offChip")};
 var CARDS={
-  c1:{card:$("card1"),btn:$("btn1"),num:$("num1"),prog:$("prog1"),fx:$("fx1"),time:$("time1"),bar:$("bar1"),lbl:$("lbl1"),text:$("t1")},
-  c2:{card:$("card2"),btn:$("btn2"),num:$("num2"),prog:$("prog2"),fx:$("fx2"),time:$("time2"),bar:$("bar2"),lbl:$("lbl2"),text:$("t2")}
+  c1:{card:$("card1"),btn:$("btn1"),num:$("num1"),prog:$("prog1"),fx:$("fx1"),time:$("time1"),
+      lbl:$("lbl1"),tgt:$("ptgt1"),pace:$("pace1"),pst:$("pst1"),psub:$("psub1")},
+  c2:{card:$("card2"),btn:$("btn2"),num:$("num2"),prog:$("prog2"),fx:$("fx2"),time:$("time2"),
+      lbl:$("lbl2"),tgt:$("ptgt2"),pace:$("pace2"),pst:$("pst2"),psub:$("psub2")}
 };
 var ARC_LEN=UI.arcFill.getTotalLength();
 UI.arcFill.style.strokeDasharray=ARC_LEN;
+var C=2*Math.PI*56;
 
 /* ================= format ================= */
 function two(n){ return pad(Math.max(0,Math.floor(n))); }
@@ -476,8 +612,18 @@ function fmtClock(ms){
   return h+":"+two(p.M)+(p.H<12?" ص":" م");
 }
 function clamp(x,a,b){ return x<a?a:(x>b?b:x); }
-
-/* ================= sky palette ================= */
+function fmtRate(x){
+  if(!isFinite(x)||x<0) return "—";
+  if(x>=10) return String(Math.round(x));
+  if(x>=1) return (Math.round(x*10)/10).toFixed(1);
+  return (Math.round(x*100)/100).toFixed(2);
+}
+function needTxt(x){
+  if(!isFinite(x)||x<=0) return "—";
+  if(x>=1) return fmtRate(x)+" كل دقيقة";
+  var perHour=Math.max(1,Math.round(x*60));
+  return perHour+" في الساعة";
+}
 var DAYP=[[0,["#0f1a33","#2b3763","#c9714e"]],[0.14,["#0c2138","#1d4a6b","#e2a15c"]],
   [0.5,["#0a2540","#1b5b7d","#8fc0cf"]],[0.82,["#131c3a","#3b3f72","#c98a5a"]],[1,["#1a1730","#4a2f52","#d4674a"]]];
 var NIGHTP=[[0,["#160f2a","#3b2350","#8e4a52"]],[0.18,["#0b1024","#161d3d","#2b3560"]],
@@ -496,6 +642,7 @@ function palette(stops,t){
   var l=stops[stops.length-1][1]; return l;
 }
 
+
 /* ================= messages ================= */
 var MSG={
   start:["ابدأ بهدوء، الذكر مش عَدَد.","إنت بس بتفتكر، والباقي على الله."],
@@ -506,61 +653,118 @@ var MSG={
   last5:["باقي خمسة بس.","كمّلهم وارتاح."],
   done:["تمّ العدد كامل.","تقبل الله منك."]
 };
-var MILESTONE={75:["عدّيت الربع","كمّل، إنت ماشي صح"],50:["نص العدد خلص","فضل نفس المقدار"],
+var MILE={75:["عدّيت الربع","كمّل، إنت ماشي صح"],50:["نص العدد خلص","فضل نفس المقدار"],
   25:["باقي الربع الأخير","قربت خلاص"],10:["آخر 10","خدهم بهدوء"],0:["تمّ العدد كامل","تقبل الله منك"]};
 var ICO={
   star:'<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2.2l2.5 6.3 6.7.4-5.2 4.3 1.7 6.5L12 16l-5.7 3.7 1.7-6.5L2.8 8.9l6.7-.4z"/></svg>',
   clock:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg>',
   reset:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4.5h-4.5"/></svg>',
   vib:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="5" width="8" height="14" rx="2.5"/><path d="M4.5 9v6M2 11v2M19.5 9v6M22 11v2"/></svg>'};
-function msgFor(v,frac){
+function msgFor(v,frac,N){
+  var pc=v/N*100;
   if(v<=0) return MSG.done;
   if(v<=5) return MSG.last5;
-  if(v<=10) return MSG.last10;
-  if(v<=25) return MSG.lastquarter;
-  if(v<=50) return MSG.half;
-  if(v<=75) return MSG.quarter;
+  if(pc<=10) return MSG.last10;
+  if(pc<=25) return MSG.lastquarter;
+  if(pc<=50) return MSG.half;
+  if(pc<=75) return MSG.quarter;
   return MSG.start;
 }
 
-/* ================= render ================= */
-var C=2*Math.PI*56;
-var BEADS={c1:[],c2:[]};
-function makeBeads(which){
-  var svg=CARDS[which].prog.ownerSVGElement, ns="http://www.w3.org/2000/svg";
+/* ================= virtues of dhikr (verified texts only) ================= */
+var VIRTUES={
+  c1:[
+    {k:"تهليل",src:"البخاري ٣٢٩٣ · مسلم ٢٦٩١",
+     t:"من قال: لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير، في يوم مائة مرة: كانت له عدل عشر رقاب، وكتبت له مائة حسنة، ومحيت عنه مائة سيئة، وكانت له حرزًا من الشيطان يومه ذلك حتى يمسي."},
+    {k:"تهليل",src:"الترمذي ٣٣٨٣ · حسن",
+     t:"أفضل الذكر: لا إله إلا الله، وأفضل الدعاء: الحمد لله."},
+    {k:"ذكر",src:"البخاري ٦٤٠٧",
+     t:"مثل الذي يذكر ربه والذي لا يذكره: مثل الحي والميت."}
+  ],
+  c2:[
+    {k:"استغفار",src:"البخاري ٦٣٠٧",
+     t:"والله إني لأستغفر الله وأتوب إليه في اليوم أكثر من سبعين مرة."},
+    {k:"استغفار",src:"مسلم ٢٧٠٢",
+     t:"إنه ليُغان على قلبي، وإني لأستغفر الله في اليوم مائة مرة."},
+    {k:"استغفار",src:"أبو داود ١٥١٧ · صححه الألباني",
+     t:"من قال: أستغفر الله الذي لا إله إلا هو الحي القيوم وأتوب إليه، غفر له وإن كان فرَّ من الزحف."},
+    {k:"ذكر",src:"البخاري ٦٤٠٧",
+     t:"مثل الذي يذكر ربه والذي لا يذكره: مثل الحي والميت."}
+  ]
+};
+var VIRT_EVERY={c1:5,c2:6};
+var vIdx={c1:0,c2:0};
+
+/* ================= counters render ================= */
+function target(){ return S.target===70?70:100; }
+function remain(c){ return Math.max(0,target()-c.done); }
+var BEADS={c1:[]};
+function makeBeads(){
+  var svg=CARDS.c1.prog.ownerSVGElement, ns="http://www.w3.org/2000/svg";
   for(var i=0;i<10;i++){
     var a=(-90+i*36)*Math.PI/180;
     var c=document.createElementNS(ns,"circle");
     c.setAttribute("cx",(60+47*Math.cos(a)).toFixed(2));
     c.setAttribute("cy",(60+47*Math.sin(a)).toFixed(2));
-    c.setAttribute("r","2.9");
-    c.setAttribute("fill","rgba(255,255,255,.30)");
-    svg.appendChild(c); BEADS[which].push(c);
+    c.setAttribute("r","2.9"); c.setAttribute("fill","rgba(255,255,255,.30)");
+    svg.appendChild(c); BEADS.c1.push(c);
   }
+  var row=$("beads2");
+  for(var j=0;j<10;j++){ var e=document.createElement("i"); row.appendChild(e); }
 }
-function hueFor(v){ var t=(100-clamp(v,0,100))/100; return Math.round(172-132*t); }
-function renderCard(which,jitter){
-  var c=(which==="c1")?S.c1:S.c2, U=CARDS[which];
-  var v=clamp(c.v,0,100), done=(100-v)/100;
+function renderCard(which){
+  var c=S[which], U=CARDS[which], N=target(), v=remain(c), done=Math.min(c.done,N);
   U.num.textContent=v;
+  U.tgt.textContent="من "+N;
   U.prog.style.strokeDasharray=C;
-  U.prog.style.strokeDashoffset=(C*v/100).toFixed(1);
-  var h=hueFor(v)+(jitter?Math.round((Math.random()*2-1)*5):0);
-  if(h===lastHue[which]) h+=4;
-  lastHue[which]=h;
-  U.card.style.setProperty("--hue",h);
+  U.prog.style.strokeDashoffset=(C*v/N).toFixed(1);
+  var hue=(which==="c1")?Math.round(186-26*(done/N)):Math.round(40-16*(done/N));
+  U.card.style.setProperty("--hue",hue);
   U.card.classList.toggle("done",v===0);
-  for(var i=0;i<10;i++){
-    var on=(100-v)>(i*10);
-    BEADS[which][i].setAttribute("fill",on?"hsl("+h+" 85% 62%)":"rgba(255,255,255,.30)");
-    BEADS[which][i].setAttribute("r",on?"3.5":"2.9");
+  var lit=done/N*10;
+  if(which==="c1"){
+    for(var i=0;i<10;i++){
+      var on=lit>i;
+      BEADS.c1[i].setAttribute("fill",on?"hsl("+hue+" 85% 62%)":"rgba(255,255,255,.30)");
+      BEADS.c1[i].setAttribute("r",on?"3.5":"2.9");
+    }
+  } else {
+    var kids=$("beads2").children;
+    for(var k=0;k<kids.length;k++) kids[k].className=(lit>k)?"on":"";
   }
 }
-var lastHue={c1:-1,c2:-1};
+/* pace: on-track / eta / needed rate */
+function paceOf(which,w,now){
+  var N=target(), c=S[which], v=remain(c), done=Math.min(c.done,N);
+  var dur=Math.max(1,w.end-w.start), e=clamp(now-w.start,0,dur), r=Math.max(0,w.end-now);
+  var expDone=N*(e/dur), delta=done-expDone;
+  var mins=e/60000, rate=mins>0.75?done/mins:0;
+  var need=r>45000?v/(r/60000):v;
+  var o={cls:"ahead",st:"",sub:""};
+  if(v<=0){ o.cls="done"; o.st="تمّ العدد كامل"; o.sub="اكتمل قبل "+fmtClock(w.end); return o; }
+  if(done===0){
+    o.cls="ahead"; o.st="لسه مبدأتش";
+    o.sub="محتاج "+needTxt(need)+" عشان تخلص قبل "+fmtClock(w.end);
+    return o;
+  }
+  if(delta>=-1.2){
+    o.cls="ahead"; o.st="على المسار";
+    if(rate>0.2){
+      var eta=now+(v/rate)*60000;
+      o.sub=(eta<w.end? "بنفس السرعة تخلص "+fmtClock(eta) : "محتاج "+needTxt(need)+" قبل "+fmtClock(w.end));
+    } else o.sub="محتاج "+needTxt(need)+" قبل "+fmtClock(w.end);
+  } else {
+    o.cls="behind"; o.st="متأخر "+Math.round(-delta)+" عن المسار";
+    o.sub="محتاج "+needTxt(need)+" قبل "+fmtClock(w.end);
+  }
+  return o;
+}
+
+/* ================= render loop ================= */
 var lastMsg="";
 function paint(){
   var now=nowMs(), W=windows(now); if(!W) return;
-  var w1=W.c1, w2=W.c2;
+  var w1=W.c1, w2=W.c2, N=target();
   var f1=clamp((now-w1.start)/(w1.end-w1.start),0,1);
   var f2=clamp((now-w2.start)/(w2.end-w2.start),0,1);
 
@@ -593,33 +797,34 @@ function paint(){
   UI.urg.textContent=u;
 
   UI.totalLbl.textContent="إجمالي "+S.total;
-  var vNow=(S.c1.v>0)?S.c1.v:(S.c2.v>0?S.c2.v:0);
-  var v=vNow, nm="";
-  document.documentElement.style.setProperty("--hue",hueFor(v));
-  if(v>75) nm="باقي "+(v-75)+" للربع";
-  else if(v>50) nm="باقي "+(v-50)+" للنص";
-  else if(v>25) nm="باقي "+(v-25)+" للربع الأخير";
-  else if(v>10) nm="باقي "+(v-10)+" لآخر 10";
-  else if(v>0) nm="باقي "+v+" للانتهاء";
-  else nm="العدد كامل ✓";
+  var v1=remain(S.c1), pct1=v1/N*100;
+  document.documentElement.style.setProperty("--hue",Math.round(186-26*((N-v1)/N)));
+  var nm;
+  if(v1<=0) nm="العدد كامل ✓";
+  else if(pct1>75) nm="باقي "+(v1-Math.round(N*0.75))+" للربع";
+  else if(pct1>50) nm="باقي "+(v1-Math.round(N*0.5))+" للنص";
+  else if(pct1>25) nm="باقي "+(v1-Math.round(N*0.25))+" للربع الأخير";
+  else if(pct1>10) nm="باقي "+(v1-Math.round(N*0.1))+" لآخر 10";
+  else nm="باقي "+v1+" للانتهاء";
   UI.next.textContent=nm;
   var nodes=document.querySelectorAll("#track i");
   for(var ti=0;ti<nodes.length;ti++){
     var mm2=+nodes[ti].getAttribute("data-m");
-    nodes[ti].classList.toggle("on",v<=mm2);
-    nodes[ti].classList.toggle("now",v<=mm2 && (ti===0||v>+nodes[ti-1].getAttribute("data-m")));
+    nodes[ti].classList.toggle("on",pct1<=mm2);
+    nodes[ti].classList.toggle("now",pct1<=mm2 && (ti===0||pct1>+nodes[ti-1].getAttribute("data-m")));
   }
-  [["c1",w1,f1],["c2",w2,f2]].forEach(function(t){
-    var which=t[0],w=t[1],f=t[2],U=CARDS[which];
+  [["c1",w1],["c2",w2]].forEach(function(t){
+    var which=t[0], w=t[1], U=CARDS[which], po=paceOf(which,w,now);
     U.lbl.textContent="باقي على "+w.label;
     U.time.textContent=hms(w.end-now);
-    U.bar.firstElementChild.style.transform="scaleX("+f.toFixed(4)+")";
-    U.bar.classList.toggle("near",f>0.8);
+    U.pst.textContent=po.st;
+    U.psub.textContent=po.sub;
+    U.pace.className="pace "+po.cls;
   });
-  var key=v+"|"+Math.round(f1*20);
+  var v=v1, key=v+"|"+Math.round(f1*20)+"|"+N;
   if(key!==lastMsg){
     lastMsg=key;
-    var m=msgFor(v,f1);
+    var m=msgFor(v,f1,N);
     UI.msg.innerHTML=m[0]+"<small>"+m[1]+"</small>";
   }
   renderDays();
@@ -633,46 +838,48 @@ function renderDays(){
   }
   if(UI.days.innerHTML!==out) UI.days.innerHTML=out;
 }
-
 /* ================= boundaries ================= */
 function checkBoundaries(W){
   var k1=keyOf(W.c1), k2=keyOf(W.c2), msgs=[];
   if(S.c1.key!==k1){
     var wasFirst=!S.c1.key;
-    S.c1.key=k1; S.c1.v=100; S.c1.taps=0;
+    S.c1.key=k1; S.c1.done=0;
     if(!wasFirst) msgs.push(W.c1.kind==="fajr"?"بدأ عدّاد جديد من المغرب":"بدأ عدّاد جديد من الفجر");
     renderCard("c1"); saveState();
   }
   if(S.c2.key!==k2){
     var first=!S.c2.key;
-    S.c2.key=k2; S.c2.v=100; S.c2.taps=0;
+    S.c2.key=k2; S.c2.done=0;
     if(!first) msgs.push("بدأ عدّاد يوم جديد من الفجر");
     renderCard("c2"); saveState();
   }
-  if(msgs.length) toast(ICO.clock, msgs.join(" · "), "");
+  if(msgs.length){ hideVirtue(); toast(ICO.clock, msgs.join(" · "), ""); }
 }
 
 /* ================= tap ================= */
 function nowMs(){ return DEV.now||Date.now(); }
 var lastFx=-1;
 function tap(which){
-  var c=(which==="c1")?S.c1:S.c2;
-  if(c.v<=0){ pulse(which); return; }
-  c.v--; c.taps++; S.total++;
+  var c=S[which], N=target();
+  if(c.done>=N){ pulse(which); return; }
+  var vBefore=remain(c);
+  c.done++; S.total++;
   var p=cairoParts(nowMs()), k=dayKey(p);
   S.days=S.days||{}; S.days[k]=(S.days[k]||0)+1;
   saveState();
-  renderCard(which,true);
+  renderCard(which);
   var U=CARDS[which];
   U.btn.classList.add("pop"); setTimeout(function(){U.btn.classList.remove("pop");},170);
-  fx(which);
-  vibrate(c.v);
-  if(MILESTONE.hasOwnProperty(c.v)) celebrate(c.v);
+  fx(which); vibrate(remain(c));
+  var vAfter=remain(c), pb=Math.round(vBefore/N*100), pa=Math.round(vAfter/N*100);
+  [75,50,25,10,0].forEach(function(m){ if(pb>m&&pa<=m) celebrate(m); });
+  if(c.done%VIRT_EVERY[which]===0) showVirtue(which);
   paint();
 }
 function pulse(which){
   var U=CARDS[which];
-  U.btn.animate?U.btn.animate([{transform:"scale(1)"},{transform:"scale(.97)"},{transform:"scale(1)"}],{duration:220}):0;
+  if(U.btn.animate) U.btn.animate([{transform:"scale(1)"},{transform:"scale(.97)"},{transform:"scale(1)"}],{duration:220});
+  toast(ICO.star,"العدد كامل","تقبل الله منك");
 }
 function vibrate(v){
   if(!S.haptic||!navigator.vibrate) return;
@@ -712,26 +919,67 @@ function toast(ico,main,sub){
   clearTimeout(toastT);
   toastT=setTimeout(function(){ UI.toast.classList.remove("show"); },2800);
 }
-function celebrate(v){
-  var m=MILESTONE[v];
-  toast(ICO.star, m[0], m[1]);
-  if(S.haptic&&navigator.vibrate){ try{ navigator.vibrate(v===0?[30,50,30,50,90]:[20,30,20]); }catch(e){} }
+function celebrate(m){
+  var x=MILE[m]; if(!x) return;
+  toast(ICO.star,x[0],x[1]);
+  if(S.haptic&&navigator.vibrate){ try{ navigator.vibrate(m===0?[30,50,30,50,90]:[20,30,20]); }catch(e){} }
+}
+/* ================= virtue overlay ================= */
+var virtueT=null;
+function showVirtue(which){
+  var arr=VIRTUES[which], it=arr[vIdx[which]%arr.length];
+  vIdx[which]=(vIdx[which]+1)%arr.length;
+  UI.vKind.textContent=it.k;
+  UI.vBody.textContent=it.t;
+  UI.vSrc.textContent=it.src;
+  UI.virtue.classList.add("show");
+  goldBurst(which);
+  clearTimeout(virtueT);
+  virtueT=setTimeout(hideVirtue,9000);
+}
+function hideVirtue(){ UI.virtue.classList.remove("show"); }
+function goldBurst(which){
+  var U=CARDS[which], box=U.fx, j, e;
+  U.btn.classList.add("gold");
+  setTimeout(function(){ U.btn.classList.remove("gold"); },1300);
+  for(j=0;j<12;j++){
+    e=document.createElement("div"); e.className="gspark";
+    var a=(j/12)*Math.PI*2+Math.random()*0.4, r=40+Math.random()*28;
+    e.style.setProperty("--dx",(Math.cos(a)*r).toFixed(1)+"px");
+    e.style.setProperty("--dy",(Math.sin(a)*r).toFixed(1)+"px");
+    e.style.animationDelay=(j*16)+"ms"; box.appendChild(e);
+  }
+  var sh=document.createElement("div"); sh.className="shine"; U.card.appendChild(sh);
+  setTimeout(function(){ if(sh.parentNode) sh.parentNode.removeChild(sh); },1000);
+  setTimeout(function(){ box.innerHTML=""; },1500);
+  if(S.haptic&&navigator.vibrate){ try{ navigator.vibrate([14,40,18,40,26]); }catch(e){} }
 }
 
 /* ================= controls ================= */
 var resetWhich="c1";
-function openSheet(which){
-  resetWhich=which;
-  var name=(which==="c1")?"عدّاد الذكر":"عدّاد الاستغفار";
-  UI.sheetTitle.textContent="تصفير "+name+"؟";
-  UI.sheetBody.textContent="هيرجع 100 من الأول، والعدد اللي عدّيته هيفضل محسوب في الإجمالي.";
+function whichOf(x){ return (x==="1"||x==="c1")?"c1":"c2"; }
+function openSheet(x){
+  resetWhich=whichOf(x);
+  UI.sheetTitle.textContent="تصفير "+((resetWhich==="c1")?"عدّاد التهليل":"عدّاد الاستغفار")+"؟";
+  UI.sheetBody.textContent="هيرجع من الأول، والعدد اللي عدّيته هيفضل محسوب في الإجمالي.";
   UI.sheet.classList.add("open");
 }
 function closeSheet(){ UI.sheet.classList.remove("open"); }
 function doReset(){
-  var c=(resetWhich==="c1")?S.c1:S.c2;
-  c.v=100; c.taps=0; saveState(); renderCard(resetWhich); paint(); closeSheet();
+  var c=S[resetWhich];
+  c.done=0; saveState(); renderCard(resetWhich); paint(); closeSheet();
   toast(ICO.reset,"العدّاد اتصفّر","كمّل من الأول");
+}
+function openSet(){ syncSeg(); UI.set.classList.add("open"); }
+function closeSet(){ UI.set.classList.remove("open"); }
+function syncSeg(){
+  var bs=UI.seg.querySelectorAll("button");
+  for(var i=0;i<bs.length;i++) bs[i].classList.toggle("on",+bs[i].getAttribute("data-t")===target());
+}
+function setTarget(t){
+  S.target=(t===70)?70:100; saveState();
+  renderCard("c1"); renderCard("c2"); syncSeg(); paint();
+  toast(ICO.star,"عدد اليوم "+S.target,"العدّاد اتظبط على كده");
 }
 function wire(){
   document.querySelectorAll("[data-reset]").forEach(function(b){
@@ -740,12 +988,19 @@ function wire(){
   $("sheetNo").addEventListener("click",closeSheet);
   $("sheetYes").addEventListener("click",doReset);
   UI.sheet.addEventListener("click",function(e){ if(e.target===UI.sheet) closeSheet(); });
+  $("setBtn").addEventListener("click",openSet);
+  $("setClose").addEventListener("click",closeSet);
+  UI.set.addEventListener("click",function(e){ if(e.target===UI.set) closeSet(); });
+  UI.seg.addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest("button"):null;
+    if(b&&b.getAttribute("data-t")) setTarget(+b.getAttribute("data-t"));
+  });
   ["c1","c2"].forEach(function(w){
     var b=CARDS[w].btn;
     b.addEventListener("pointerdown",function(){ b.classList.add("press"); });
     b.addEventListener("pointerup",function(){ b.classList.remove("press"); });
     b.addEventListener("pointercancel",function(){ b.classList.remove("press"); });
-    b.addEventListener("click",function(ev){ ev.preventDefault(); tap(w); });
+    b.addEventListener("click",function(ev){ ev.preventDefault(); hideVirtue(); tap(w); });
   });
   var hb=$("hapticBtn");
   hb.classList.toggle("off",!S.haptic);
@@ -756,6 +1011,11 @@ function wire(){
   document.addEventListener("keydown",function(e){
     if(e.key==="1") tap("c1"); if(e.key==="2") tap("c2");
   });
+  function net(){
+    var off=(navigator.onLine===false);
+    UI.offChip.classList.toggle("on",off);
+  }
+  window.addEventListener("online",net); window.addEventListener("offline",net); net();
 }
 /* ================= dev hooks (only with #dev) ================= */
 var DEV={now:0};
@@ -772,57 +1032,35 @@ if(HP.dev){
   if(HP.now) DEV.now=new Date(HP.now).getTime();
   window.__dev={
     setNow:function(iso){ DEV.now=iso?new Date(iso).getTime():0; paint(); return DEV.now; },
-    set:function(which,v){ var c=(which==="c1")?S.c1:S.c2; c.v=v; renderCard(which); saveState(); paint(); },
-    tap:tap, paint:paint, state:S, windows:windows, dayTimes:dayTimes, cairoInstant:cairoInstant
+    set:function(which,done){ S[which].done=Math.max(0,done); renderCard(which); saveState(); paint(); },
+    tap:tap, paint:paint, virtue:showVirtue, state:S, windows:windows, dayTimes:dayTimes,
+    cairoInstant:cairoInstant, pace:paceOf, target:target, setTarget:setTarget, hideVirtue:hideVirtue
   };
-}
-function dump(id,obj){
-  var pre=document.createElement("pre"); pre.id=id;
-  pre.style.cssText="position:fixed;top:0;left:0;z-index:99;font-size:9px;opacity:.01;pointer-events:none";
-  pre.textContent=JSON.stringify(obj); document.body.appendChild(pre);
-}
-function selftest(){
-  var out={}, fxSeq=[], hueSeq=[];
-  window.__dev.set("c1",80);
-  for(var i=0;i<9;i++){ tap("c1"); fxSeq.push(lastFx);
-    hueSeq.push(getComputedStyle(CARDS.c1.card).getPropertyValue("--hue").trim()); }
-  out.fxSeq=fxSeq;
-  out.fxNoRepeat=fxSeq.every(function(x,i){ return i===0||x!==fxSeq[i-1]; });
-  out.hueSeq=hueSeq; out.hueDistinct=(new Set(hueSeq)).size===hueSeq.length;
-  out.v1=S.c1.v;
-  try{ out.saved=JSON.parse(localStorage.getItem(LS_STATE)).c1.v; }catch(e){ out.saved="ERR"; }
-  var t=dayTimes(2026,12,18);
-  out.fajr=new Date(t.fajr).toISOString(); out.maghrib=new Date(t.maghrib).toISOString(); out.src=t.src;
-  out.win1=windows(nowMs()).c1.label;
-  S.c1.key="wOLD"; S.c1.v=33; checkBoundaries(windows(nowMs()));
-  out.boundaryReset=(S.c1.v===100); out.toast=UI.toastTxt.textContent;
-  dump("selftest",out);
 }
 function applyHash(){
   if(!HP.dev) return;
-  if(HP.c1) window.__dev.set("c1",+HP.c1);
+  if(HP.target) setTarget(+HP.target);
+  if(HP.d1) window.__dev.set("c1",+HP.d1);
+  if(HP.d2) window.__dev.set("c2",+HP.d2);
   if(HP.taps){ for(var _i=0;_i<(+HP.taps);_i++) tap("c1"); }
-  if(HP.fxdemo!==undefined){ setTimeout(function(){ fx("c1",+HP.fxdemo,true);
-    setTimeout(function(){ var kids=document.getElementById("fx1").children;
-      for(var _k=0;_k<kids.length;_k++){ var st=kids[_k].style;
-        st.animationPlayState="paused"; st.animationDelay="-0.22s"; } },60); },400); }
-  if(HP.toast!==undefined){ setTimeout(function(){ celebrate(+HP.toast); },500); }
-  if(HP.c2) window.__dev.set("c2",+HP.c2);
-  if(HP.dump){ setTimeout(function(){ var _t=dayTimes(cairoParts(nowMs()).y,cairoParts(nowMs()).m,cairoParts(nowMs()).d);
-    var _cs=function(id){ var e=document.getElementById(id); var c=getComputedStyle(e);
-      return c.color+" | "+c.fontSize+" | "+e.getBoundingClientRect().height.toFixed(0); };
-    dump("dump",{c1:S.c1.v,c2:S.c2.v,total:S.total,key:S.c1.key,days:S.days,src:(_t&&_t.src)||"none",
-      toast:UI.toastTxt.textContent+"|"+UI.toast.className,
-      col:{bigLbl:_cs("bigLbl"),winPct:_cs("winPct"),num:_cs("num1"),msg:_cs("msg"),time1:_cs("time1"),
-           heroH:document.querySelector(".hero").getBoundingClientRect().height.toFixed(0),
-           midH:document.querySelector(".mid").getBoundingClientRect().height.toFixed(0),
-           dockH:document.querySelector(".dock").getBoundingClientRect().height.toFixed(0)}}); },2500); }
-  if(HP.selftest) selftest();
+  if(HP.virtue){ setTimeout(function(){ showVirtue(HP.virtue); },600); }
+  if(HP.dump){ setTimeout(function(){
+    var o={v3:true,c1:S.c1,c2:S.c2,total:S.total,target:target(),
+      p1:document.getElementById("pst1").textContent+" / "+document.getElementById("psub1").textContent,
+      p2:document.getElementById("pst2").textContent+" / "+document.getElementById("psub2").textContent,
+      heroH:Math.round(document.querySelector(".hero").getBoundingClientRect().height),
+      midH:Math.round(document.querySelector(".mid").getBoundingClientRect().height),
+      dockH:Math.round(document.querySelector(".dock").getBoundingClientRect().height),
+      docH:Math.round(document.documentElement.scrollHeight)};
+    var pre=document.createElement("pre"); pre.id="dump";
+    pre.style.cssText="position:fixed;top:0;left:0;z-index:99;font-size:9px;opacity:.01;pointer-events:none";
+    pre.textContent=JSON.stringify(o); document.body.appendChild(pre);
+  },1200); }
 }
 /* ================= init ================= */
 function init(){
-  makeBeads("c1"); makeBeads("c2");
-  renderCard("c1"); renderCard("c2");
+  window.__dhikrVersion="3";
+  makeBeads(); renderCard("c1"); renderCard("c2");
   wire(); paint(); applyHash();
   ensureTimes(cairoParts(nowMs())).then(paint).catch(function(){});
   setInterval(paint,1000);
@@ -834,6 +1072,15 @@ function init(){
     var d=$("dock").getBoundingClientRect().height;
     document.documentElement.style.setProperty("--dock-h",d+"px");
   });
+  var d0=$("dock").getBoundingClientRect().height;
+  document.documentElement.style.setProperty("--dock-h",d0+"px");
+  try{
+    if("serviceWorker" in navigator){
+      window.addEventListener("load",function(){
+        navigator.serviceWorker.register("sw.js").catch(function(){});
+      });
+    }
+  }catch(e){}
 }
 init();
 })();
